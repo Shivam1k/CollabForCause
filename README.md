@@ -138,16 +138,20 @@ npm install
 
 # Set up environment variables
 cp .env.example .env
-# Add your MongoDB connection string and other configurations to .env
 
-# Start development server
-npm run dev
+# Generate a unique JWT secret and copy it into JWT_SECRET in .env
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+
+# Start the frontend and backend
+npm run dev:all
 ```
 
-The project uses a monorepo structure with separate frontend and backend directories:
-- Frontend runs on port 5173 by default
-- Backend runs on port 5000 by default
-- MongoDB connection is configured via environment variables
+The frontend runs on port 5173 by default, and the backend runs on port 5000. MongoDB is configured through `MONGO_URI`. The backend requires a unique `JWT_SECRET` containing at least 32 characters and exits during startup when the secret is missing or too short. Never commit your real `.env` file or share its secret.
+
+### Server tests:
+```bash
+npm run test:server
+```
 
 ---
 
