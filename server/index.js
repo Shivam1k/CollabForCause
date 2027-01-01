@@ -4,6 +4,7 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
+import { getJwtSecret } from './config/auth.js';
 
 // Load environment variables
 dotenv.config();
@@ -97,12 +98,15 @@ io.on('connection', (socket) => {
 // Start server
 const startServer = async () => {
   try {
+    // Do not start the API with a missing or weak token-signing secret.
+    getJwtSecret();
     await connectDB();
     httpServer.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
   } catch (err) {
-    console.error('Server startup error:', err);
+    console.error('Server startup error:', err.message);
+    process.exit(1);
   }
 };
 
