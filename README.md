@@ -38,7 +38,7 @@ Build a platform that connects NGOs and digital volunteers. The platform allows 
 ### Your Approach:  
 - Addressing the gap in volunteer management for nonprofits
 - Creating a scalable solution for remote collaboration
-- Focusing on user-friendly interface and transparent contribution tracking
+- Focusing on user-friendly and transparent contribution tracking
 
 ---
 
@@ -48,14 +48,14 @@ Build a platform that connects NGOs and digital volunteers. The platform allows 
 - Frontend: TypeScript, Vite, React, Tailwind CSS
 - Backend: Node.js, Express.js
 - Database: MongoDB with Mongoose ODM
-- Authentication: MongoDB Authentication
+- Authentication: JSON Web Tokens (JWT)
 - Real-time Features: Socket.IO
 - APIs: RESTful API architecture
 - Hosting: (To be determined)
 
 ### Backend Architecture:
-- Express.js for robust API endpoints
-- MongoDB for flexible document storage
+- Express.js for API endpoints
+- MongoDB for document storage
 - Socket.IO for real-time communication
 - Mongoose for database modeling and operations
 - Modular route structure (auth, projects, tasks, contributions)
@@ -74,7 +74,7 @@ Build a platform that connects NGOs and digital volunteers. The platform allows 
 ## ✨ Key Features
 
 - ✅ User Roles & Authentication
-  - Signup/login with Supabase Auth
+  - Signup/login with JWT authentication
   - Role-based access (volunteer/NGO)
   - Profile management with skills tracking
 
@@ -107,8 +107,8 @@ Build a platform that connects NGOs and digital volunteers. The platform allows 
 
 ## 📽️ Demo & Deliverables
 
-- **Demo Video Link: ** [https://www.youtube.com/watch?v=vf5tSCyeH_U&ab_channel=Collab4Cause]  
-- **Pitch Deck / PPT Link:** [https://drive.google.com/drive/folders/1ZuPcu2gEBHunGlib1EUVPH3VYNeIpF5K?usp=sharing]  
+- **Demo Video Link:** [YouTube](https://www.youtube.com/watch?v=vf5tSCyeH_U&ab_channel=Collab4Cause)  
+- **Pitch Deck / PPT Link:** [Google Drive](https://drive.google.com/drive/folders/1ZuPcu2gEBHunGlib1EUVPH3VYNeIpF5K?usp=sharing)  
 
 ---
 
@@ -128,6 +128,7 @@ Build a platform that connects NGOs and digital volunteers. The platform allows 
 - MongoDB (local or Atlas instance)
 
 ### Local Setup:
+
 ```bash
 # Clone the repo
 git clone https://github.com/Shivam1k/CollabForCause.git
@@ -136,18 +137,23 @@ git clone https://github.com/Shivam1k/CollabForCause.git
 cd CollabForCause
 npm install
 
-# Set up environment variables
+# Create your local environment file
 cp .env.example .env
-# Add your MongoDB connection string and other configurations to .env
 
-# Start development server
-npm run dev
+# Generate a unique JWT secret (copy the output into JWT_SECRET in .env)
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+
+# Start the frontend and backend
+npm run dev:all
 ```
 
-The project uses a monorepo structure with separate frontend and backend directories:
-- Frontend runs on port 5173 by default
-- Backend runs on port 5000 by default
-- MongoDB connection is configured via environment variables
+The frontend runs on port 5173 by default, and the backend runs on port 5000. MongoDB is configured through `MONGO_URI`. The backend requires a unique `JWT_SECRET` containing at least 32 characters; it exits during startup when the secret is missing or too short. Never commit your real `.env` file or share its secret.
+
+### Server tests:
+
+```bash
+npm run test:server
+```
 
 ---
 
@@ -165,13 +171,12 @@ The project uses a monorepo structure with separate frontend and backend directo
 ## 📎 Resources / Credits
 
 - MongoDB - NoSQL Database
-- Express.js - Web Framework for Node.js
+- Express.js - Web Framework
 - Socket.IO - Real-time Communication
 - Mongoose - MongoDB ODM
-- Vite - Next Generation Frontend Tooling
-- Tailwind CSS - A utility-first CSS framework
-- TypeScript - JavaScript with syntax for types
-- Node.js - JavaScript runtime
+- Vite - Frontend Tooling
+- Tailwind CSS - Utility-first CSS framework
+- TypeScript - Typed JavaScript
 
 ---
 
@@ -179,4 +184,4 @@ The project uses a monorepo structure with separate frontend and backend directo
 
 We're excited to build CollabForCause and make a meaningful impact in the nonprofit sector by connecting skilled volunteers with organizations that need their help. Our platform aims to revolutionize how nonprofits and volunteers collaborate in the digital age.
 
---- 
+---
